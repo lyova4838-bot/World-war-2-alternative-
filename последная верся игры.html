@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сталин против Роботов: Операция СНГ</title>
+    <style>
+        body {
+            background-color: #0b0c10;
+            color: #c5c6c7;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .tabs-menu {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #1f2833;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #66fcf1;
+            padding: 15px 25px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .tab-btn:hover { background-color: #1f2833; color: #45f3ff; }
+        .tab-btn.active-tab {
+            background-color: #8b0000;
+            color: #ffffff;
+            border: 1px solid #ff3333;
+            border-bottom: none;
+        }
+
+        .game-container {
+            background-color: #151a21;
+            border: 2px solid #45f3ff;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 0 20px rgba(69, 243, 255, 0.2);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #ff3333;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+            text-shadow: 0 0 8px rgba(255, 51, 51, 0.3);
+        }
+
+        h2 {
+            color: #66fcf1;
+            font-size: 18px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: left;
+            white-space: pre-line;
+            margin-bottom: 20px;
+        }
+
+        .cni-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .country-card {
+            background-color: #1f2833;
+            border: 1px solid #45f3ff;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .country-card:hover { border-color: #ff3333; background-color: #2e1114; }
+        .country-name { font-weight: bold; color: #fff; font-size: 16px; display: block; margin-bottom: 5px; }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background-color: #1f2833;
+            color: #fff;
+            border: 1px solid #ff3333;
+            padding: 14px;
+            margin: 12px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .btn:hover { background-color: #8b0000; box-shadow: 0 0 12px rgba(255, 51, 51, 0.6); }
+        .center-btn { text-align: center; background-color: #8b0000; }
+
+        .screen { display: none; }
+        .active-screen { display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="tabs-menu" id="top-tabs">
+        <button id="tab-main" class="tab-btn active-tab" onclick="switchTab('main')">Главная</button>
+        <button id="tab-map" class="tab-btn" onclick="switchTab('map')">Карта СНГ</button>
+        <button id="tab-archive" class="tab-btn" onclick="switchTab('archive')">Досье / Архив</button>
+    </div>
+
+    <div class="game-container">
+        
+        <!-- ЭКРАН: ГЛАВНАЯ -->
+        <div id="screen-main" class="screen active-screen">
+            <h1>СТАЛИН: ВОЗВРАЩЕНИЕ</h1>
+            <h2>Правая рука Васи Красоты</h2>
+            <p style="text-align: center;">Год 2026. Мир изменился навсегда. Сверх-Роботы неизвестного происхождения начали скоординированное наступление на мирные города. Земля замерла в ужасе перед Третьей мировой войной. \n\nНо у человечества появился шанс. Из тени секретных подземных лабораторий вернулся Иосиф Сталин. Ему нужен лучший, самый преданный военный ум СНГ. \n\nПерейдите на вкладку «Карта СНГ», выберите регион для главного оборонительного узла и помогите Вождю переломить ход этой технологической войны.</p>
+            <button class="btn center-btn" onclick="switchTab('map')">ОТКРЫТЬ КАРТУ СНГ</button>
+        </div>
+
+        <!-- ЭКРАН: КАРТА СНГ -->
+        <div id="screen-map" class="screen">
+            <h1>ТАКТИЧЕСКАЯ КАРТА</h1>
+            <h2>Выберите страну СНГ для развертывания штаба Васи Красоты:</h2>
+            <div class="cni-grid">
+                <div class="country-card" onclick="startStory('Армения', 'Древние высокогорные обсерватории тайно модернизированы. Секретные квантовые лазеры комплекса «Гарни» полностью заряжены и направлены в стратосферу.')">
+                    <span class="country-name">🇦🇲 АРМЕНИЯ</span>
+                </div>
+                <div class="country-card" onclick="startStory('Россия', 'Тяжелые оборонные заводы Урала и ядерный щит переведены на автоматический режим круглосуточного дежурства.')">
+                    <span class="country-name">🇷🇺 РОССИЯ</span>
+                </div>
+                <div class="country-card" onclick="startStory('Беларусь', 'Крупнейшие машиностроительные гиганты полностью переоборудованы под сборку тяжелой автоматизированной бронетехники.')">
+                    <span class="country-name">🇧🇾 БЕЛАРУСЬ</span>
+                </div>
+                <div class="country-card" onclick="startStory('Казахстан', 'Космическая infrastructure Байконура экстренно перестроена для координации разведывательных военных спутников.')">
+                    <span class="country-name">🇰🇿 КАЗАХСТАН</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭКРАН: АРХИВ -->
+        <div id="screen-archive" class="screen">
+            <h1>СЕКРЕТНЫЙ АРХИВ МИНОБОРОНЫ</h1>
+            <p><strong>Вася Красоты</strong> — Верховный стратег, наделенный абсолютными полномочиями. Является личной правой рукой Сталина. Пользуется безграничным доверием Вождя в любых операциях.</p>
+            <p><strong>Иосиф Сталин</strong> — Официально вернулся на пост Главнокомандующего объединенными силами СНГ, чтобы лично руководить ликвидацией глобальной механизированной угрозы.</p>
+            <p><strong>Кибер-Гитлер</strong> — Дьявольский цифровой аватар, чей живой человеческий мозг после поражения в прошлом веке был заморожен, оцифрован и внедрен в центральное ядро Сверх-Робота.</p>
+        </div>
+
+        <!-- СЮЖЕТ: ВЫБОР ДЕЙСТВИЯ -->
+        <div id="screen-story-1" class="screen">
+            <h1>ПЕРВЫЙ АКТ: НА ПЕРЕДОВОЙ</h1>
+            <p id="story-1-text"></p>
+            <h2>Какое решение примет Вася Красоты?</h2>
+            <button class="btn" onclick="goToChapter2('attack')">1. Отдать приказ на немедленный упреждающий штурм заводов.</button>
+            <button class="btn" onclick="goToChapter2('defend')">2. Закрепиться на оборонительных рубежах и копить ресурсы.</button>
+        </div>
+
+        <!-- ГЛАВА 2: ЦИТАДЕЛЬ ГИТЛЕРА -->
+        <div id="screen-chapter2" class="screen">
+            <h1>ВТОРОЙ АКТ: АНТАРКТИЧЕСКИЙ ГАМБИТ</h1>
+            <p id="chapter2-text"></p>
+            <h2>Время финального маневра. Вася Красоты выбирает:</h2>
+            <button class="btn" onclick="finalBattle('laser')" id="laser-option" style="display: none;">1. Активировать секретные квантовые лазеры «Гарни» напрямую по Антарктиде!</button>
+            <button class="btn" onclick="finalBattle('rush')">2. Сформировать ударный батальон, взять автоматы и полететь на штурм вместе со Сталиным!</button>
+            <button class="btn" onclick="finalBattle('virus')">3. Провести скрытую кибер-диверсию, взломав систему охлаждения его ледяного бункера!</button>
+        </div>
+
+        <!-- ФИНАЛ ИГРЫ -->
+        <div id="screen-final" class="screen">
+            <h1>КОНЕЦ ОПЕРАЦИИ: ВЕЛИКАЯ ПОБЕДА</h1>
+            <p id="final-text" style="font-size: 18px; font-weight: bold; color: #66fcf1;"></p>
+            <button class="btn center-btn" onclick="location.reload()">НАЧАТЬ НОВУЮ ВОЙНУ</button>
+        </div>
+
+    </div>
+
+    <script {disabled}>
+        let playerCountry = "";
+        let countryBonus = "";
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
+            document.getElementById('tab-' + tabName).classList.add('active-tab');
+            document.getElementById('screen-' + tabName).classList.add('active-screen');
+        }
+
+        function startStory(country, bonus) {
+            playerCountry = country;
+            countryBonus = bonus;
+            document.getElementById('screen-map').classList.remove('active-screen');
+            
+            document.getElementById('story-1-text').innerText = `Командный пункт Васи Красоты успешно развернут. \n\nТекущий регион: ${country}. \nСтратегический статус: ${bonus} \n\nВ тускло освещенном кабинете штаба пахнет дорогим табаком. Иосиф Сталин медленно раскуривает свою неизменную трубку, глядя на огромный голографический радар, где красные точки Сверх-Роботов стремительно приближаются к границам СНГ. \n\nСталин поворачивается к вам, прищурив глаза: \n«Ну что, товарищ Вася Красоты... Ситуация накаляется с каждой минутой. Железяки наступают, паника растет. Ты моя верная правая рука, я доверяю тебе абсолютно всё на этом фронте. Каков будет наш первый ход?»`;
+            
+            document.getElementById('screen-story-1').classList.add('active-screen');
+        }
+
+        function goToChapter2(action) {
+            document.getElementById('screen-story-1').classList.remove('active-screen');
+            document.getElementById('top-tabs').style.display = 'none'; // Скрываем табы во время финала операции
+            
+            let actionResult = "";
+            if (action === 'attack') {
+                actionResult = `[РЕЗУЛЬТАТ ШТУРМА]: Вася Красоты отдает решительный приказ! Мощные батальоны СНГ выдвигаются вперед и навязывают Сверх-Роботам тяжелый встречный бой. Огненные вспышки озаряют горизонт, передовые отряды машин превращаются в груды металлолома! \n\nОднако в разгар сражения все радары штаба начинают сходить с ума. Компьютерная сеть СНГ взломана извне.`;
+            } else {
+                actionResult = `[РЕЗУЛЬТАТ ОБОРОНЫ]: Вы решаете действовать осторожно. Объявлена тотальная мобилизация, оборонительные рубежи в регионе ${playerCountry} укреплены до предела. Роботы идут волнами, но натыкаются на непреодолимую стену огня. \n\nВдруг командный интерфейс блокируется. Системы связи подвергаются мощнейшей кибератаке.`;
+            }
+
+            let hitlerAppearance = `\n\nНа экранах штаба вместо карт вспыхивает оцифрованное лицо Кибер-Гитлера. Раздается жуткий механический смех: \n«Вы наивно думали, что воюете с простым железом, Сталин и Вася Красоты?! Мой разум перенесен в квантовое ядро. Пока вы дрались на границах, я активировал ракеты "Судный День" из скрытой Цитадели в Антарктиде! СНГ будет стерто через минуты!» \n\nСвязь обрывается. В кабинете воцарилась тишина. Сталин медленно кладет трубку на стол, берет в руки верный автомат и подходит к вам. \n\nВождь говорит твердо: \n«Этот безумный киборг совершил свою последнюю ошибку. Мы раздавили его в прошлом, сотрем и сейчас. Товарищ Вася, отступать некуда. База в регионе ${playerCountry} дает нам последний шанс перехватить инициативу. Ракеты врага на старте. Действуем!»`;
+            
+            document.getElementById('chapter2-text').innerText = actionResult + hitlerAppearance;
+            
+            if (playerCountry === 'Армения') {
+                document.getElementById('laser-option').style.display = 'block';
+            }
+            
+            document.getElementById('screen-chapter2').classList.add('active-screen');
+        }
+
+        function finalBattle(strategy) {
+            document.getElementById('screen-chapter2').classList.remove('active-screen');
+            let finalText = "";
+
+            if (strategy === 'laser') {
+                finalText = `💥 МАНЕВР «АРМЯНСКИЙ ГИПЕРБОЛОИД» ВЫПОЛНЕН! \n\nПо приказу Сталина Вася Красоты вводит секретные коды доступа. Мощные квантовые лазеры комплекса «Гарни» в Армении синхронно активируются и выпускают колоссальный лучевой разряд чистой энергии прямо в стратосферу. \n\nОтразившись от орбитального спутника, лазер насквозь прожигает многокилометровую толщу льда в Антарктиде и за секунду плавит центральный процессор Кибер-Гитлера! Все роботы на планете мгновенно падают замертво, отключившись от сети. \n\nСталин крепко жмет вам руку и с улыбкой произносит: \n«Гениальный ход, Вася Красоты! Армения спасла планету, а ты доказал, что являешься лучшей правой рукой в истории!»`;
+            } else if (strategy === 'rush') {
+                finalText = `🛩️ ОПЕРАЦИЯ «СТАЛЬНОЙ ШТУРМ АНТАРКТИДЫ» ЗАВЕРШЕНА! \n\nВася Красоты и Иосиф Сталин лично возглавляют элитный штурмовой батальон гвардии СНГ. На сверхзвуковых истребителях вы прорываетесь сквозь бурю и десантируетесь прямо на крышу Цитадели Гитлера подо льдами. \n\nСталин меткими очередями расстреливает роботов охраны, расчищая путь. Вася Красоты выбивает железную дверь главного зала, прорывается к стойке управления и точным ударом тяжелой монтировки вырывает живой квантовый процессор с остатками разума Кибер-Гитлера! \n\nЭкран злодея гаснет с финальным хрипом. СНГ празднует Великую Победу, а Вася Красоты становится живой легендой!`;
+            } else if (strategy === 'virus') {
+                finalText = `⚡ КИБЕР-ДИВЕРСИЯ ПРОВЕДЕНА УСПЕШНО! \n\nПока Кибер-Гитлер был занят пафосными речами, Вася Красоты использует всю вычислительную мощность серверов региона ${playerCountry}. Вы находите скрытую критическую уязвимость в коде вражеских машин и загружаете туда разрушительный советский вирус «Победа-2026». \n\nВирус мгновенно блокирует вентиляцию и систему охлаждения антарктического реактора Гитлера. Температура процессора злодея подскакивает до критической. Вся Цитадель взрывается мощным подземным фейерверком, хороня Гитлера и его планы глубоко под вечными льдами. \n\nСталин довольно затягивается трубкой, глядя на экран отчетов: \n«Прекрасный и чистый тактический маневр, товарищ Вася Красоты. Твой острый ум спас миллиарды жизней!»`;
+            }
+
+            document.getElementById('final-text').innerText = finalText;
+            document.getElementById('screen-final').classList.add('active-screen');
+        }
+    </script>
+</body>
+</html>
